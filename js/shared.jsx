@@ -268,4 +268,116 @@ function Footer() {
 
 }
 
-Object.assign(window, { CursorGlow, Nav, Footer, FootCol, handleAnchor });
+/* ---------- Widget Q&A (chat flotante) ---------- */
+const QA_ITEMS = [
+{ q: "¿Cómo puedo trabajar con ustedes?", a: "Ingresa a la sección Postulación Directa, elige la vacante que se ajuste a tu perfil y envía tu CV. Nuestro equipo revisará tu aplicación y te contactará.", href: "postulacion-directa.html", cta: "Ir a Postulación" },
+{ q: "Agendar una visita universitaria", a: "Llevamos charlas y talleres a tu universidad. Escríbenos y coordinamos una visita para conocer a Digital Harbor y el Programa Talento DH.", href: "mailto:contacto@digitalharborbolivia.com?subject=Visita%20universitaria", cta: "Solicitar visita" },
+{ q: "Programa Talento Dev", a: "El bootcamp gratuito de 6 meses abrirá una nueva versión pronto. Anunciaremos las fechas en nuestras redes sociales.", href: "programa-talento-dh.html", cta: "Ver el programa" },
+{ q: "Solicitar un espacio para MeetUp", intro: "¿Organizas un evento tech? Podemos apoyar con espacio y comunidad. Elige la ciudad:", cities: [
+{ name: "Cochabamba", a: "El WowLounge está disponible en Cochabamba, en la Torre 51 (final Salamanca, Plazuela Quintanilla).\n\nPara reservarlo, envíanos tu solicitud con anticipación a nuestro correo. Si realizas publicaciones sobre tu evento, ¡nos encantará que nos menciones! 😊", href: "mailto:dhbolivia@gmail.com?subject=Espacio%20MeetUp%20-%20Cochabamba%20(WowLounge)", cta: "Enviar mail a dhbolivia@gmail.com" },
+{ name: "La Paz", a: "El Auditorio está disponible en La Paz, en la Torre Azul (Sopocachi). Para reservarlo, envíanos tu solicitud con anticipación a nuestro correo.\n\nSi realizas publicaciones sobre tu evento, ¡nos encantará que nos menciones! 😊", href: "mailto:dhbolivia@gmail.com?subject=Espacio%20MeetUp%20-%20La%20Paz%20(Auditorio%20Torre%20Azul)", cta: "Enviar mail a dhbolivia@gmail.com" }] }];
+
+
+function QABot({ small }) {
+  const s = small ? 22 : 26;
+  return (
+    <span className="qa-bot" style={{ width: s, height: s }}>
+      <svg viewBox="0 0 32 32" width={s} height={s} fill="none">
+        <rect x="6" y="9" width="20" height="16" rx="7" fill="#0a1420" stroke="#3ff0ff" strokeWidth="1.6" />
+        <path d="M16 4v4" stroke="#3ff0ff" strokeWidth="1.6" strokeLinecap="round" />
+        <circle cx="16" cy="3" r="1.8" fill="#3ff0ff" />
+        <circle className="qa-eye" cx="12.5" cy="17" r="2.1" fill="#3ff0ff" />
+        <circle className="qa-eye" cx="19.5" cy="17" r="2.1" fill="#3ff0ff" />
+      </svg>
+    </span>);
+
+}
+
+function QAWidget() {
+  const [open, setOpen] = React.useState(false);
+  const [active, setActive] = React.useState(null);
+  const [city, setCity] = React.useState(null);
+
+  const goBack = () => { setActive(null); setCity(null); };
+
+  return (
+    <div className="qa-widget">
+      {open &&
+      <div className="qa-panel glass">
+        <div className="qa-header">
+          <div className="qa-header-id">
+            <QABot small />
+            <div>
+              <div className="qa-header-name">Q&A · Harbot</div>
+              <div className="qa-header-status"><span className="qa-dot" /> En órbita</div>
+            </div>
+          </div>
+          <button className="qa-x" onClick={() => setOpen(false)} aria-label="Cerrar">×</button>
+        </div>
+
+        <div className="qa-body">
+          <div className="qa-msg">¡Hola! Veo que estás explorando.<br />¿Qué te gustaría saber?</div>
+          {active === null ?
+          <div className="qa-options">
+            {QA_ITEMS.map((it, i) =>
+            <button key={i} className="qa-option" onClick={() => { setActive(i); setCity(null); }}>
+                {it.q}
+              </button>
+            )}
+          </div> :
+
+          <div className="qa-answer-wrap">
+            <div className="qa-bubble qa-bubble-user">{QA_ITEMS[active].q}</div>
+
+            {QA_ITEMS[active].cities ?
+            <>
+              <div className="qa-bubble qa-bubble-bot">{QA_ITEMS[active].intro}</div>
+              {city === null ?
+              <div className="qa-options">
+                {QA_ITEMS[active].cities.map((c, ci) =>
+                <button key={ci} className="qa-option" onClick={() => setCity(ci)}>{c.name}</button>
+                )}
+              </div> :
+
+              <>
+                <div className="qa-bubble qa-bubble-user">{QA_ITEMS[active].cities[city].name}</div>
+                <div className="qa-bubble qa-bubble-bot">
+                  {QA_ITEMS[active].cities[city].a}
+                  <a className="qa-cta" href={QA_ITEMS[active].cities[city].href}>{QA_ITEMS[active].cities[city].cta} →</a>
+                </div>
+                <button className="qa-back" onClick={() => setCity(null)}>← Elegir otra ciudad</button>
+              </>
+              }
+            </> :
+
+            <div className="qa-bubble qa-bubble-bot">
+              {QA_ITEMS[active].a}
+              <a className="qa-cta" href={QA_ITEMS[active].href}>{QA_ITEMS[active].cta} →</a>
+            </div>
+            }
+
+            <button className="qa-back" onClick={goBack}>← Otras preguntas</button>
+          </div>
+          }
+        </div>
+      </div>
+      }
+
+      <button className={"qa-fab" + (open ? " is-open" : "")} onClick={() => setOpen((v) => !v)} aria-label="Abrir Q&A">
+        <QABot />
+        <span className="qa-fab-label">Q&A</span>
+      </button>
+    </div>);
+
+}
+
+Object.assign(window, { CursorGlow, Nav, Footer, FootCol, handleAnchor, QAWidget, QABot });
+
+/* Auto-montaje del widget Q&A en todas las páginas */
+(function mountQA() {
+  if (document.getElementById("qa-root")) return;
+  var el = document.createElement("div");
+  el.id = "qa-root";
+  document.body.appendChild(el);
+  ReactDOM.createRoot(el).render(React.createElement(QAWidget));
+})();
