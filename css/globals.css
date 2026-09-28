@@ -686,6 +686,16 @@ section.block.tight {
   position: relative;
 }
 
+/* ====== Inicio con logo 3D ====== */
+#logo3d { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; transition: opacity .3s; }
+.home-3d #root { position: relative; z-index: 1; }
+.home-3d .about-grid, .home-3d .cultura-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.home-3d .about-grid > div { grid-column: 2; }
+@media (max-width: 900px) {
+  .home-3d .about-grid, .home-3d .cultura-grid { grid-template-columns: minmax(0, 1fr); }
+  .home-3d .about-grid > div { grid-column: 1; }
+}
+
 .about-grid {
   display: grid;
   grid-template-columns: 1fr 1.25fr;

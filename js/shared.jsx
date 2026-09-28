@@ -60,6 +60,7 @@ function Nav() {
   };
 
   const navItems = [
+  { id: "inicio", label: "INICIO", href: "index.html" },
   {
     id: "conoce",
     label: "NOSOTROS",
@@ -69,11 +70,11 @@ function Nav() {
     { label: "Cultura", href: "index.html#cultura" }]
 
   },
-  { id: "blog", label: "PRODUCTOS",
+  { id: "blog", label: "SOLUCIONES",
     dropdown: [
-    { label: "Tecnologías", href: "productos.html" },
-    { label: "Productos", href: "productos.html" },
-    { label: "Investigación & Desarrollo", href: "productos.html" }]
+    { label: "Investigación & Desarrollo", href: "productos.html" },
+    { label: "Productos Business Media", href: "productos.html" },
+    { label: "Estudio de casos", href: "productos.html" }]
 
   },
   {
@@ -84,12 +85,6 @@ function Nav() {
     { label: "Programa Talento DH", href: "programa-talento-dh.html" },
     { label: "Midpath Program", href: "postulacion-directa.html" }]
 
-  },
-  { id: "contacto", label: "CONTACTO",
-    dropdown: [
-    { label: "Contacto", href: "index.html#contacto" },
-    { label: "Q&A", href: "index.html#contacto" }]
-
   }];
 
 
@@ -97,9 +92,7 @@ function Nav() {
     <nav className={"top" + (scrolled ? " scrolled" : "")}>
       <div className="nav-inner">
         <a href="index.html" className="logo" style={{ cursor: "pointer", textDecoration: "none" }}>
-          <div className="logo-mark">
-            <span>DH</span>
-          </div>
+          <img src="images/dh-logo.png" alt="Digital Harbor" className="logo-img" style={{ height: 38, width: "auto", display: "block" }} />
           <div className="logo-text">
             <b>Digital</b>Harbor
           </div>
@@ -187,9 +180,10 @@ function Nav() {
 }
 
 /* ---------- FOOTER ---------- */
-function FootCol({ title, items }) {
+function FootCol({ title, items, pre }) {
   return (
     <div>
+      {pre && <div className="mono uppercase" style={{ fontSize: 11, color: "var(--cyan)", marginBottom: 18 }}><a href="index.html" style={{ color: "inherit", textDecoration: "none" }}>{pre}</a></div>}
       <div className="mono uppercase" style={{ fontSize: 11, color: "var(--cyan)", marginBottom: 18 }}>
         {title}
       </div>
@@ -221,10 +215,10 @@ function Footer() {
         <div className="footer-grid">
           <div>
             <a href="index.html" className="logo" style={{ marginBottom: 18, textDecoration: "none" }}>
-              <div className="logo-mark"><span>DH</span></div>
+              <img src="images/dh-logo.png" alt="Digital Harbor" style={{ height: 38, width: "auto", display: "block" }} />
               <div className="logo-text"><b>Digital</b>Harbor</div>
             </a>
-            <p style={{ color: "var(--muted)", fontSize: 14, lineHeight: 1.6, maxWidth: 280 }}>Desde Bolivia diseñamos software que desafia las reglas y transforma empresas en todo el mundo.
+            <p style={{ color: "var(--muted)", fontSize: 14, lineHeight: 1.6, maxWidth: 280 }}>Desde Bolivia creamos Business Media, el software social y colaborativo que transforma empresas en todo el mundo.
 
             </p>
             <div style={{ display: "flex", gap: 10, marginTop: 24, flexWrap: "wrap" }}>
@@ -236,15 +230,15 @@ function Footer() {
               )}
             </div>
           </div>
-          <FootCol title="NOSOTROS" items={[
+          <FootCol pre="INICIO" title="NOSOTROS" items={[
           { label: "Quiénes somos", href: "index.html#top" },
           { label: "Productos", href: "productos.html" },
-          { label: "Tecnologías", href: "productos.html" },
-          { label: "Cultura WOW", href: "index.html#blog" }]
+          { label: "Tecnologías", href: "productos.html" }]
           } />
-          <FootCol title="CONSTRUYE CON NOSOTROS" items={[
+          <FootCol title="TRABAJA CON NOSOTROS" items={[
           { label: "Programa talento DH", href: "programa-talento-dh.html" },
-          { label: "Postulacion directa", href: "postulacion-directa.html" }]
+          { label: "Postulacion directa", href: "postulacion-directa.html" },
+          { label: "Midpath Program", href: "postulacion-directa.html" }]
           } />
           <div>
             <div className="mono uppercase" style={{ fontSize: 11, color: "var(--cyan)", marginBottom: 18 }}>Contacto</div>

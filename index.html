@@ -14,7 +14,8 @@
     </svg>
   </template>
 </head>
-<body>
+<body class="home-3d">
+  <canvas id="logo3d" aria-hidden="true"></canvas>
   <div id="root"></div>
 
   <script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
@@ -24,5 +25,12 @@
   <script type="text/babel" src="js/icons.jsx"></script>
   <script type="text/babel" src="js/shared.jsx"></script>
   <script type="text/babel" src="js/home.jsx"></script>
+  <script type="importmap">
+  { "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"
+  } }
+  </script>
+  <script type="module" src="js/logo3d.js"></script>
 </body>
 </html>

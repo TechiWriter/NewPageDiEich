@@ -99,6 +99,8 @@ En 2003 se abre la filial en Bolivia, una elección que se debió al nivel profe
 
         {/* Historia — línea de tiempo interactiva */}
         <HistoriaTimeline />
+
+        <CronologiaDH />
       </div>
       </main>
 
@@ -214,6 +216,79 @@ function HistoriaTimeline() {
         </div>
       </div>
     </section>);
+
+}
+
+
+/* ---------- CRONOLOGÍA (movida desde Historia de DH) ---------- */
+const HIST_MILESTONES = [
+{
+  year: "1997",
+  title: "Nace Digital Harbor",
+  place: "Estados Unidos",
+  Icon: SparkIcon,
+  desc: "Fundada en Estados Unidos como una compañía de aplicaciones compuestas, pionera en tecnología de fusión de datos y en la primera arquitectura SOA basada en modelos de la industria."
+},
+{
+  year: "2003",
+  title: "Llegada a Bolivia",
+  place: "Cochabamba",
+  Icon: RocketIcon,
+  desc: "Se abre la filial en Cochabamba. La elección no fue casual: respondió al alto nivel profesional de los ingenieros y desarrolladores bolivianos y a la enorme cantidad y calidad de universidades del país formando talento en tecnología."
+},
+{
+  year: "2004 – 2008",
+  title: "Un equipo, tres países",
+  place: "EE.UU. · India · Bolivia",
+  Icon: TeamIcon,
+  desc: "Digital Harbor integra un equipo de trabajo global entre Estados Unidos, India y Bolivia, desarrollando plataformas empresariales y soluciones de gestión de riesgos para el sector financiero."
+},
+{
+  year: "2021",
+  title: "Nuevas oficinas",
+  place: "La Paz",
+  Icon: ChartIcon,
+  desc: "Se inauguran las nuevas oficinas en La Paz, apostando siempre por el talento local."
+}];
+
+function CronologiaDH() {
+  return (
+    <React.Fragment>
+        {/* Cronología */}
+        <section className="container" style={{ padding: "50px 0 80px" }}>
+          <div style={{ textAlign: "center", marginBottom: 56 }}>
+            <h2 style={{ fontSize: "clamp(30px, 4vw, 48px)", lineHeight: 1.1, fontWeight: 700, letterSpacing: "-0.03em", fontFamily: "var(--font-sora), Sora, sans-serif" }}>
+              {"Nuestra "}<span className="text-grad">cronología</span>
+            </h2>
+          </div>
+
+          <div className="hist-timeline">
+            <span className="hist-spine" aria-hidden="true" />
+            {HIST_MILESTONES.map((m, i) => {
+                const Icon = m.Icon;
+                const col = i % 2 === 0 ? "var(--cyan)" : "var(--purple-2)";
+                return (
+                  <div className={"hist-row" + (i % 2 === 0 ? " left" : " right")} key={i}>
+                  <div className="hist-card glass-card" style={{ padding: "26px 28px", borderRadius: 18, background: "linear-gradient(135deg, rgba(20,10,40,0.82), rgba(10,5,25,0.92))", border: "1px solid rgba(180,180,255,0.12)" }}>
+                    <div style={{ display: "flex", alignItems: "center", gap: 14, marginBottom: 14, flexWrap: "wrap" }}>
+                      <span style={{ width: 46, height: 46, borderRadius: 12, flexShrink: 0, display: "grid", placeItems: "center", color: col, border: `1px solid ${col}`, background: `color-mix(in oklab, ${col} 12%, transparent)` }}>
+                        <Icon style={{ width: 24, height: 24 }} />
+                      </span>
+                      <div>
+                        <div className="mono" style={{ fontSize: 13, letterSpacing: ".14em", color: col, fontWeight: 600 }}>{m.year}</div>
+                        <h3 style={{ fontSize: 20, fontWeight: 700, fontFamily: "var(--font-sora), Sora, sans-serif", letterSpacing: "-0.01em", margin: 0 }}>{m.title}</h3>
+                      </div>
+                    </div>
+                    <div style={{ fontSize: 12, textTransform: "uppercase", letterSpacing: ".12em", color: "rgba(230,230,245,0.55)", marginBottom: 12, fontFamily: "var(--font-jetbrains), monospace" }}>{m.place}</div>
+                    <p style={{ color: "var(--muted)", fontSize: 15, lineHeight: 1.65, margin: 0 }}>{m.desc}</p>
+                  </div>
+                  <span className="hist-dot" style={{ background: col, boxShadow: `0 0 0 5px ${col}22, 0 0 22px ${col}` }} />
+                </div>);
+
+              })}
+          </div>
+        </section>
+    </React.Fragment>);
 
 }
 
